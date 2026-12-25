@@ -1,0 +1,62 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un événement{% endblock %}
+
+{% block body %}
+
+<div style="max-width: 700px; margin: 40px auto; padding: 25px;">
+
+    <h1>Ajouter un événement</h1>
+
+    {{ form_start(form) }}
+
+        <div>
+            {{ form_label(form.title, 'Titre de l’événement') }}
+            {{ form_widget(form.title) }}
+            {{ form_errors(form.title) }}
+        </div>
+
+        <div>
+            {{ form_label(form.description, 'Description') }}
+            {{ form_widget(form.description) }}
+            {{ form_errors(form.description) }}
+        </div>
+
+        <div>
+            {{ form_label(form.location, 'Lieu') }}
+            {{ form_widget(form.location) }}
+            {{ form_errors(form.location) }}
+        </div>
+
+        <div>
+            {{ form_label(form.startDate, 'Date de début') }}
+            {{ form_widget(form.startDate) }}
+            {{ form_errors(form.startDate) }}
+        </div>
+
+        <div>
+            {{ form_label(form.endDate, 'Date de fin') }}
+            {{ form_widget(form.endDate) }}
+            {{ form_errors(form.endDate) }}
+        </div>
+
+        <div>
+            {{ form_label(form.capacity, 'Capacité') }}
+            {{ form_widget(form.capacity) }}
+            {{ form_errors(form.capacity) }}
+        </div>
+
+        <div>
+            {{ form_label(form.price, 'Prix') }}
+            {{ form_widget(form.price) }}
+            {{ form_errors(form.price) }}
+        </div>
+
+        <button type="submit">Ajouter l'événement</button>
+
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}

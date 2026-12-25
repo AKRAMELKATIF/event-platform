@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+    {% if app.user %}
+        <h2>Bienvenue {{ app.user.firstName }} !</h2>
+        <p>Vous êtes connecté avec {{ app.user.userIdentifier }}</p>
+        <a href="{{ path('app_event_list') }}">Voir les événements</a>
+        <br>
+        <a href="{{ logout_path() }}">Se déconnecter</a>
+    {% else %}
+        <form method="post">
+            {% if error %}
+                <div>{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            <h1>Connexion</h1>
+
+            <label>Email</label>
+            <input type="email" value="{{ last_username }}" name="_username" required>
+
+            <label>Mot de passe</label>
+            <input type="password" name="_password" required>
+
+            <input type="hidden" name="_csrf_token"
+                   value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit">Se connecter</button>
+        </form>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,110 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des événements{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('success') %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <p style="color: orange;">{{ message }}</p>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+
+    <div style="max-width: 1100px; margin: 40px auto; padding: 20px;">
+
+        <h1>Liste des événements</h1>
+
+        <table border="1" cellpadding="12" cellspacing="0" width="100%">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Lieu</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Capacité</th>
+                    <th>Prix</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.description }}</td>
+                        <td>{{ event.location }}</td>
+                        <td>{{ event.startDate|date('d/m/Y H:i') }}</td>
+                        <td>{{ event.endDate|date('d/m/Y H:i') }}</td>
+                        <td>{{ event.capacity }}</td>
+                        <td>{{ event.price }} DH</td>
+
+                        <td>
+                            {% if app.user %}
+                                <form
+                                    method="POST"
+                                    action="{{ path('app_event_registration', {'id': event.id}) }}"
+                                    style="display:inline;"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('register' ~ event.id) }}"
+                                    >
+
+                                    <button type="submit">S'inscrire</button>
+                                </form>
+                            {% else %}
+                                <a href="{{ path('app_login') }}">Connectez-vous pour vous inscrire</a>
+                            {% endif %}
+
+                            <a href="{{ path('app_edit_event', {'id': event.id}) }}">
+                                Modifier
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ path('app_delete_event', {'id': event.id}) }}"
+                                style="display:inline;"
+                                onsubmit="return confirm('Voulez-vous vraiment supprimer cet événement ?');"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token('delete' ~ event.id) }}"
+                                >
+
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </td>
+
+                                   
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9">Aucun événement disponible.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <a href="{{ path('app_event_management') }}">
+            Ajouter un événement
+        </a>
+
+    </div>
+
+{% endblock %}
